@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-open-airplane
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.openairplaneaviationops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-open-airplane")
+  (:iri-base "https://itonami.cloud/ns/open-airplane-aviation-ops#")
+
+  (class :open-airplane-aviation-ops/Airport
+    (:extends [:kotoba/Resource])
+    (:implements [:open-airplane-aviation-ops/DomainGovernedArtifact])
+    (:primary-key :open-airplane-aviation-ops/entityId)
+    (:required [:open-airplane-aviation-ops/entityId :open-airplane-aviation-ops/icaoCode :open-airplane-aviation-ops/name :open-airplane-aviation-ops/runwayCount :open-airplane-aviation-ops/elevationMeters :open-airplane-aviation-ops/operationalStatus :open-airplane-aviation-ops/lastInspectionDate])
+    (:invariant "A flight must have exactly one departure airport and one arrival airport; departureTime must precede arrivalTime.")
+    (:meaning "governs the lifecycle of a flight from scheduling through completion"))
+
+  (class :open-airplane-aviation-ops/Aircraft
+    (:extends [:kotoba/Resource])
+    (:implements [:open-airplane-aviation-ops/DomainGovernedArtifact])
+    (:primary-key :open-airplane-aviation-ops/entityId)
+    (:required [:open-airplane-aviation-ops/entityId :open-airplane-aviation-ops/registration :open-airplane-aviation-ops/model :open-airplane-aviation-ops/manufacturer :open-airplane-aviation-ops/totalFlightHours :open-airplane-aviation-ops/isAirworthy :open-airplane-aviation-ops/lastMaintenanceDate])
+    (:invariant "An aircraft cannot be assigned to a flight unless isAirworthy is true and lastMaintenanceDate is within the valid maintenance interval.")
+    (:meaning "tracks whether an aircraft is certified for flight operations"))
+
+  (class :open-airplane-aviation-ops/Flight
+    (:extends [:kotoba/Resource])
+    (:implements [:open-airplane-aviation-ops/DomainGovernedArtifact])
+    (:primary-key :open-airplane-aviation-ops/entityId)
+    (:required [:open-airplane-aviation-ops/entityId :open-airplane-aviation-ops/flightNumber :open-airplane-aviation-ops/departureTime :open-airplane-aviation-ops/arrivalTime :open-airplane-aviation-ops/status :open-airplane-aviation-ops/passengerCount :open-airplane-aviation-ops/fuelLoadKg])
+    (:invariant "Severity is determined by the incident-severity.dmn decision table; an incident with severity 'critical' must be resolved within 24 hours.")
+    (:meaning "applies the DMN decision table to classify safety incidents"))
+
+  (class :open-airplane-aviation-ops/SafetyIncident
+    (:extends [:kotoba/Resource])
+    (:implements [:open-airplane-aviation-ops/DomainGovernedArtifact])
+    (:primary-key :open-airplane-aviation-ops/entityId)
+    (:required [:open-airplane-aviation-ops/entityId :open-airplane-aviation-ops/incidentCode :open-airplane-aviation-ops/severity :open-airplane-aviation-ops/reportedAt :open-airplane-aviation-ops/description :open-airplane-aviation-ops/isResolved])
+    (:invariant "restPeriodCompliant must be true before a crew member can be assigned to a flight; hoursFlownThisMonth must not exceed the regulatory maximu")
+    (:meaning "ensures flight crew meet regulatory rest period requirements"))
+
+  (class :open-airplane-aviation-ops/FlightCrew
+    (:extends [:kotoba/Resource])
+    (:implements [:open-airplane-aviation-ops/DomainGovernedArtifact])
+    (:primary-key :open-airplane-aviation-ops/entityId)
+    (:required [:open-airplane-aviation-ops/entityId :open-airplane-aviation-ops/crewRole :open-airplane-aviation-ops/licenseNumber :open-airplane-aviation-ops/hoursFlownThisMonth :open-airplane-aviation-ops/restPeriodCompliant])
+    (:invariant "An aircraft must have a maintenance record within the defined interval or its isAirworthy flag must be set to false.")
+    (:meaning "enforces maintenance scheduling intervals for aircraft"))
+
+  (class :open-airplane-aviation-ops/MaintenanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:open-airplane-aviation-ops/DomainGovernedArtifact])
+    (:primary-key :open-airplane-aviation-ops/entityId)
+    (:required [:open-airplane-aviation-ops/entityId :open-airplane-aviation-ops/workOrderNumber :open-airplane-aviation-ops/maintenanceType :open-airplane-aviation-ops/costUsd :open-airplane-aviation-ops/completedAt :open-airplane-aviation-ops/technicianId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A maintenance event logged against an aircraft for tracking airworthiness compliance."))
+
+  (relation :open-airplane-aviation-ops/flightDepartureAirport
+    (:from :open-airplane-aviation-ops/Flight)
+    (:to :open-airplane-aviation-ops/Airport)
+    (:foreign-key :open-airplane-aviation-ops/entityId))
+
+  (relation :open-airplane-aviation-ops/flightArrivalAirport
+    (:from :open-airplane-aviation-ops/Flight)
+    (:to :open-airplane-aviation-ops/Airport)
+    (:foreign-key :open-airplane-aviation-ops/entityId))
+
+  (relation :open-airplane-aviation-ops/flightAssignedAircraft
+    (:from :open-airplane-aviation-ops/Flight)
+    (:to :open-airplane-aviation-ops/Aircraft)
+    (:foreign-key :open-airplane-aviation-ops/entityId))
+
+  (relation :open-airplane-aviation-ops/incidentRelatedFlight
+    (:from :open-airplane-aviation-ops/SafetyIncident)
+    (:to :open-airplane-aviation-ops/Flight)
+    (:foreign-key :open-airplane-aviation-ops/entityId))
+
+  (relation :open-airplane-aviation-ops/crewAssignedFlight
+    (:from :open-airplane-aviation-ops/FlightCrew)
+    (:to :open-airplane-aviation-ops/Flight)
+    (:foreign-key :open-airplane-aviation-ops/entityId))
+
+  (action :open-airplane-aviation-ops/schedule-flight
+    (:target :open-airplane-aviation-ops/Flight)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a flight operation with departure and arrival airport assignments, matching the BPMN schedule-flight process."))
+
+  (action :open-airplane-aviation-ops/report-incident
+    (:target :open-airplane-aviation-ops/SafetyIncident)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Files a new safety incident report linked to a flight, applying the DMN incident-severity decision table."))
+
+  (action :open-airplane-aviation-ops/resolve-incident
+    (:target :open-airplane-aviation-ops/SafetyIncident)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a safety incident as resolved and records the resolution timestamp."))
+
+  (action :open-airplane-aviation-ops/log-maintenance
+    (:target :open-airplane-aviation-ops/MaintenanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a maintenance event against an aircraft and updates the aircraft airworthiness status."))
+
+  (action :open-airplane-aviation-ops/assign-crew
+    (:target :open-airplane-aviation-ops/FlightCrew)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a crew member to a flight operation with role and compliance validation."))
+
+)

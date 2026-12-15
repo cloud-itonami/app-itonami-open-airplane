@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-open-airplane-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiOpenAirplane",
+  "ontologySha256": "22e25ead8f29b84edc947524eed79b5be90809fa4428c24c4d732280c83678bb",
+  "ontologyMetadataSha256": "ccc764ca000e4eb7892230d6beaa7371e4e821afd91573d11e93dfeb607a17fb",
+  "sdkTreeSha256": "f837fd0e7de8e3ed49694ccd7dd3f1e344186cde07d12cb7648e3dbaed3be825",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "84f8c416b28e6ed93a85ce89479bd2995ce9d34898bcd7ca6e7b1947a1aae477"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "017f0d7b9a75e7b395868a8575bf540af571bc314fb569d4e7a5c88ceb4a2313"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "08bbf26fb1797ca5cd1c967e2ca26529ac8e3212fcea4e3afccf0a05a9eb3aa7"
+    },
+    {
+      "path": "sdk/ontology/actions/assignCrew.ts",
+      "sha256": "4ec149c751aad6dad22d66c46c92871a2c58482585985d32f3c19da07d57f4e2"
+    },
+    {
+      "path": "sdk/ontology/actions/logMaintenance.ts",
+      "sha256": "94ccb86d279f2022fa4f2ba43e15f86e13f77df6ae9d639c0572a69c4a860753"
+    },
+    {
+      "path": "sdk/ontology/actions/reportIncident.ts",
+      "sha256": "ea4486bcef6ff346a63e03a7e6d514cb12f6ed26386c9dd40e05033e0df93e42"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveIncident.ts",
+      "sha256": "070c8c19119b78e43ad258f20b390133d081f37df229319e96099afbeab4bc1e"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleFlight.ts",
+      "sha256": "15c0ccac6f02653e3337e534f4ad7c463da44aad115d2c30897b26d4a6592f0d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "705c06ac308adee20e6e1478debe003c3bc10789bd1bbfede8a02d4a71a1321d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "3d64867584421716c87ab87c48daa59169a217cacd58bf8d96843cb3652ecc8a"
+    },
+    {
+      "path": "sdk/ontology/objects/Aircraft.ts",
+      "sha256": "21297eb1f193edc16f2dfc40835fb56a894c3dcf5744712170f9aee8fc62fe7c"
+    },
+    {
+      "path": "sdk/ontology/objects/Airport.ts",
+      "sha256": "37779388c1f8d58037eabe2aeacc2d0455ec0e33616177953bd7784e776bc104"
+    },
+    {
+      "path": "sdk/ontology/objects/Flight.ts",
+      "sha256": "56a7a363f32942ef1fbf3e6879f9d017d9243f8fa80dc86cdb910ff428e80ed8"
+    },
+    {
+      "path": "sdk/ontology/objects/FlightCrew.ts",
+      "sha256": "9a7953a0b11ba543081bc6cbdb5b7edee083726175890aebdb048238db46cc06"
+    },
+    {
+      "path": "sdk/ontology/objects/MaintenanceRecord.ts",
+      "sha256": "031d26c98c74cee0d6984dd72abe728aae818fb655c46faf1254f6e0f64db93f"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyIncident.ts",
+      "sha256": "f5d22bba65cc3d234cd8881c98a906698c2428189ce6e6ebb71c4a894c1b38dc"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
