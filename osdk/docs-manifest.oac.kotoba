@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-open-airplane
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.openairplaneops.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-open-airplane")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 4225)
+    (:md/sha256 "df1dd4f543933ead81251c37caac9f7538d4e53b70446627b7332a09591fcab3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 14735)
+    (:md/sha256 "fab9fefdfda3753e3965dbbd8ad0751932902236afc4c210275ce9ba4c50bbc7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 15811)
+    (:md/sha256 "1a330ebb492a6083d9e95eec7f0df7ee2678ebc07c05ceae2616bfea975e8655"))
+
+)

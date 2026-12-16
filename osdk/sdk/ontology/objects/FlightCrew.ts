@@ -17,23 +17,39 @@ import type {
 
 export namespace FlightCrew {
   export type PropertyKeys =
+    | 'activeDuty'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'crewRole'
+    | 'crewName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hoursFlownThisMonth'
     | 'licenseNumber'
-    | 'restPeriodCompliant'
+    | 'medicalExpiry'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'role'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedFlights: Flight.ObjectSet;
+    readonly crewMembers: Flight.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActiveDuty'
+     */
+    readonly activeDuty: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,9 +59,9 @@ export namespace FlightCrew {
     /**
      *   property status: active
      *
-     *   display name: 'CrewRole'
+     *   display name: 'CrewName'
      */
-    readonly crewRole: $PropType['string'] | undefined;
+    readonly crewName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +89,33 @@ export namespace FlightCrew {
     /**
      *   property status: active
      *
-     *   display name: 'HoursFlownThisMonth'
-     */
-    readonly hoursFlownThisMonth: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LicenseNumber'
      */
     readonly licenseNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RestPeriodCompliant'
+     *   display name: 'MedicalExpiry'
      */
-    readonly restPeriodCompliant: $PropType['boolean'] | undefined;
+    readonly medicalExpiry: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Role'
+     */
+    readonly role: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface FlightCrew extends $ObjectTypeDefinition {
     strictProps: FlightCrew.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FlightCrew';
-    description: 'A crew assignment linking personnel to a specific flight operation.';
+    description: 'A crew member assigned to a flight operation with role and qualification tracking.';
     displayName: 'Flight Crew';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,30 @@ export interface FlightCrew extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedFlights: $ObjectMetadata.Link<Flight, true>;
+      crewMembers: $ObjectMetadata.Link<Flight, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActiveDuty'
+       */
+      activeDuty: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,9 +200,9 @@ export interface FlightCrew extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CrewRole'
+       *   display name: 'CrewName'
        */
-      crewRole: $PropertyDef<'string', 'nullable', 'single'>;
+      crewName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +230,33 @@ export interface FlightCrew extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HoursFlownThisMonth'
-       */
-      hoursFlownThisMonth: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LicenseNumber'
        */
       licenseNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RestPeriodCompliant'
+       *   display name: 'MedicalExpiry'
        */
-      restPeriodCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      medicalExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Role'
+       */
+      role: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

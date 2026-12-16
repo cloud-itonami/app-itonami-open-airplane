@@ -1,10 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Airport } from './Airport.js';
 import type { Aircraft } from './Aircraft.js';
-import type { SafetyIncident } from './SafetyIncident.js';
+import type { Airport } from './Airport.js';
 import type { FlightCrew } from './FlightCrew.js';
+import type { SafetyIncident } from './SafetyIncident.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,47 +20,43 @@ import type {
 
 export namespace Flight {
   export type PropertyKeys =
-    | 'arrivalTime'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'departureTime'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'flightNumber'
     | 'fuelLoadKg'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'passengerCount'
+    | 'repositoryAnchorId'
+    | 'scheduledArrival'
+    | 'scheduledDeparture'
     | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly arrivingFlights: Airport.ObjectSet;
-    readonly assignedFlights: Aircraft.ObjectSet;
-    readonly crewAssignment: $SingleLinkAccessor<FlightCrew>;
-    readonly departingFlights: Airport.ObjectSet;
-    readonly incidentFlight: $SingleLinkAccessor<SafetyIncident>;
+    readonly flight: $SingleLinkAccessor<FlightCrew>;
+    readonly flightRef5: $SingleLinkAccessor<SafetyIncident>;
+    readonly flights: Aircraft.ObjectSet;
+    readonly flightsViaFlightDepartsFromAirport: Airport.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArrivalTime'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly arrivalTime: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DepartureTime'
-     */
-    readonly departureTime: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -100,9 +96,33 @@ export namespace Flight {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PassengerCount'
      */
     readonly passengerCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScheduledArrival'
+     */
+    readonly scheduledArrival: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScheduledDeparture'
+     */
+    readonly scheduledDeparture: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -151,7 +171,7 @@ export interface Flight extends $ObjectTypeDefinition {
     strictProps: Flight.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Flight';
-    description: 'A scheduled or executed flight operation connecting an aircraft between airports.';
+    description: 'A scheduled or in-progress flight operation connecting origin and destination airports.';
     displayName: 'Flight';
     icon: {
       type: 'blueprint';
@@ -160,17 +180,16 @@ export interface Flight extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      arrivingFlights: $ObjectMetadata.Link<Airport, true>;
-      assignedFlights: $ObjectMetadata.Link<Aircraft, true>;
-      crewAssignment: $ObjectMetadata.Link<FlightCrew, false>;
-      departingFlights: $ObjectMetadata.Link<Airport, true>;
-      incidentFlight: $ObjectMetadata.Link<SafetyIncident, false>;
+      flight: $ObjectMetadata.Link<FlightCrew, false>;
+      flightRef5: $ObjectMetadata.Link<SafetyIncident, false>;
+      flights: $ObjectMetadata.Link<Aircraft, true>;
+      flightsViaFlightDepartsFromAirport: $ObjectMetadata.Link<Airport, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -179,21 +198,15 @@ export interface Flight extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArrivalTime'
+       *   display name: 'CanonicalTargetId'
        */
-      arrivalTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DepartureTime'
-       */
-      departureTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,9 +246,33 @@ export interface Flight extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PassengerCount'
        */
       passengerCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScheduledArrival'
+       */
+      scheduledArrival: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScheduledDeparture'
+       */
+      scheduledDeparture: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

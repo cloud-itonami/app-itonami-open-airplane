@@ -2,6 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Flight } from './Flight.js';
+import type { MaintenanceRecord } from './MaintenanceRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +20,49 @@ import type {
 
 export namespace Aircraft {
   export type PropertyKeys =
+    | 'aircraftType'
+    | 'airworthinessStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAirworthy'
-    | 'lastMaintenanceDate'
-    | 'manufacturer'
-    | 'model'
-    | 'registration'
+    | 'lastInspectionDate'
+    | 'ontologyVerificationState'
+    | 'operational'
+    | 'repositoryAnchorId'
+    | 'tailNumber'
     | 'totalFlightHours'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly operatedAircraft: $SingleLinkAccessor<Flight>;
+    readonly aircraft: $SingleLinkAccessor<Flight>;
+    readonly aircraftRef4: $SingleLinkAccessor<MaintenanceRecord>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AircraftType'
+     */
+    readonly aircraftType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AirworthinessStatus'
+     */
+    readonly airworthinessStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,33 +96,33 @@ export namespace Aircraft {
     /**
      *   property status: active
      *
-     *   display name: 'IsAirworthy'
+     *   display name: 'LastInspectionDate'
      */
-    readonly isAirworthy: $PropType['boolean'] | undefined;
+    readonly lastInspectionDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastMaintenanceDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Manufacturer'
+     *   display name: 'Operational'
      */
-    readonly manufacturer: $PropType['string'] | undefined;
+    readonly operational: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Model'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly model: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Registration'
+     *   display name: 'TailNumber'
      */
-    readonly registration: $PropType['string'] | undefined;
+    readonly tailNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +171,7 @@ export interface Aircraft extends $ObjectTypeDefinition {
     strictProps: Aircraft.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Aircraft';
-    description: 'An individual aircraft registered in the fleet with maintenance and operational tracking.';
+    description: 'An individual aircraft registered in the fleet, tracking airworthiness status and operational readiness.';
     displayName: 'Aircraft';
     icon: {
       type: 'blueprint';
@@ -153,18 +180,39 @@ export interface Aircraft extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operatedAircraft: $ObjectMetadata.Link<Flight, false>;
+      aircraft: $ObjectMetadata.Link<Flight, false>;
+      aircraftRef4: $ObjectMetadata.Link<MaintenanceRecord, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AircraftType'
+       */
+      aircraftType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AirworthinessStatus'
+       */
+      airworthinessStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,33 +246,33 @@ export interface Aircraft extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAirworthy'
+       *   display name: 'LastInspectionDate'
        */
-      isAirworthy: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastInspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastMaintenanceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Manufacturer'
+       *   display name: 'Operational'
        */
-      manufacturer: $PropertyDef<'string', 'nullable', 'single'>;
+      operational: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Model'
+       *   display name: 'RepositoryAnchorId'
        */
-      model: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Registration'
+       *   display name: 'TailNumber'
        */
-      registration: $PropertyDef<'string', 'nullable', 'single'>;
+      tailNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

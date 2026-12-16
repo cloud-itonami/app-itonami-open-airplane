@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,100 +34,147 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-open-airplane under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
+
+export const objAircraft = defineObject({
+  apiName: "Aircraft",
+  displayName: "Aircraft",
+  pluralDisplayName: "Aircrafts",
+  description: "An individual aircraft registered in the fleet, tracking airworthiness status and operational readiness.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    tailNumber: str(),
+    aircraftType: str(),
+    airworthinessStatus: str(),
+    totalFlightHours: dbl(),
+    lastInspectionDate: ts(),
+    operational: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
 
 export const objAirport = defineObject({
   apiName: "Airport",
   displayName: "Airport",
   pluralDisplayName: "Airports",
-  description: "A physical airport facility with operational metadata used in flight scheduling and incident reporting.",
+  description: "An airport facility with runway, terminal, and operational capability metadata.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     icaoCode: str(),
-    name: str(),
+    airportName: str(),
     runwayCount: int(),
-    elevationMeters: dbl(),
-    operationalStatus: str(),
-    lastInspectionDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objAircraft = defineObject({
-  apiName: "Aircraft",
-  displayName: "Aircraft",
-  pluralDisplayName: "Aircrafts",
-  description: "An individual aircraft registered in the fleet with maintenance and operational tracking.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    registration: str(),
-    model: str(),
-    manufacturer: str(),
-    totalFlightHours: dbl(),
-    isAirworthy: bool(),
-    lastMaintenanceDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    elevationFeet: int(),
+    operationalHours: str(),
+    active: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,46 +184,25 @@ export const objFlight = defineObject({
   apiName: "Flight",
   displayName: "Flight",
   pluralDisplayName: "Flights",
-  description: "A scheduled or executed flight operation connecting an aircraft between airports.",
+  description: "A scheduled or in-progress flight operation connecting origin and destination airports.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     flightNumber: str(),
-    departureTime: ts(),
-    arrivalTime: ts(),
+    scheduledDeparture: ts(),
+    scheduledArrival: ts(),
     status: str(),
     passengerCount: int(),
     fuelLoadKg: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSafetyIncident = defineObject({
-  apiName: "SafetyIncident",
-  displayName: "Safety Incident",
-  pluralDisplayName: "Safety Incidents",
-  description: "A recorded safety event associated with a flight or airport operation requiring investigation.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    incidentCode: str(),
-    severity: str(),
-    reportedAt: ts(),
-    description: str(),
-    isResolved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -183,20 +212,24 @@ export const objFlightCrew = defineObject({
   apiName: "FlightCrew",
   displayName: "Flight Crew",
   pluralDisplayName: "Flight Crews",
-  description: "A crew assignment linking personnel to a specific flight operation.",
+  description: "A crew member assigned to a flight operation with role and qualification tracking.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    crewRole: str(),
+    crewName: str(),
+    role: str(),
     licenseNumber: str(),
-    hoursFlownThisMonth: dbl(),
-    restPeriodCompliant: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    medicalExpiry: ts(),
+    activeDuty: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,7 +239,7 @@ export const objMaintenanceRecord = defineObject({
   apiName: "MaintenanceRecord",
   displayName: "Maintenance Record",
   pluralDisplayName: "Maintenance Records",
-  description: "A maintenance event logged against an aircraft for tracking airworthiness compliance.",
+  description: "A maintenance event logged against an aircraft, tracking work type, cost, and completion.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -214,144 +247,222 @@ export const objMaintenanceRecord = defineObject({
     entityId: str(),
     workOrderNumber: str(),
     maintenanceType: str(),
+    description: str(),
     costUsd: dbl(),
     completedAt: ts(),
-    technicianId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    closed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkFlightDepartureAirport = defineLink({
-  apiName: "flightDepartureAirport",
-  one: {
-    object: objFlight,
-    metadata: {
-      apiName: "departingFlights",
-      displayName: "departingFlights",
-      pluralDisplayName: "departingFlights",
-      visibility: "NORMAL",
-    },
+export const objSafetyIncident = defineObject({
+  apiName: "SafetyIncident",
+  displayName: "Safety Incident",
+  pluralDisplayName: "Safety Incidents",
+  description: "A reported safety event with severity classification and resolution tracking.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    incidentCode: str(),
+    severity: str(),
+    reportedAt: ts(),
+    description: str(),
+    resolved: bool(),
+    resolvedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
-  toMany: {
-    object: objAirport,
-    metadata: {
-      apiName: "departureAirport",
-      displayName: "departureAirport",
-      pluralDisplayName: "departureAirport",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
 });
 
-export const linkFlightArrivalAirport = defineLink({
-  apiName: "flightArrivalAirport",
+export const linkFlightOperatedByAircraft = defineLink({
+  apiName: "flightOperatedByAircraft",
   one: {
     object: objFlight,
     metadata: {
-      apiName: "arrivingFlights",
-      displayName: "arrivingFlights",
-      pluralDisplayName: "arrivingFlights",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objAirport,
-    metadata: {
-      apiName: "arrivalAirport",
-      displayName: "arrivalAirport",
-      pluralDisplayName: "arrivalAirport",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkFlightAssignedAircraft = defineLink({
-  apiName: "flightAssignedAircraft",
-  one: {
-    object: objFlight,
-    metadata: {
-      apiName: "assignedFlights",
-      displayName: "assignedFlights",
-      pluralDisplayName: "assignedFlights",
+      apiName: "flights",
+      displayName: "flights",
+      pluralDisplayName: "flights",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objAircraft,
     metadata: {
-      apiName: "operatedAircraft",
-      displayName: "operatedAircraft",
-      pluralDisplayName: "operatedAircraft",
+      apiName: "aircraft",
+      displayName: "aircraft",
+      pluralDisplayName: "aircraft",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkIncidentRelatedFlight = defineLink({
-  apiName: "incidentRelatedFlight",
+export const linkFlightDepartsFromAirport = defineLink({
+  apiName: "flightDepartsFromAirport",
   one: {
-    object: objSafetyIncident,
+    object: objFlight,
     metadata: {
-      apiName: "relatedIncidents",
-      displayName: "relatedIncidents",
-      pluralDisplayName: "relatedIncidents",
+      apiName: "flightsViaFlightDepartsFromAirport",
+      displayName: "flightsViaFlightDepartsFromAirport",
+      pluralDisplayName: "flightsViaFlightDepartsFromAirport",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objFlight,
+    object: objAirport,
     metadata: {
-      apiName: "incidentFlight",
-      displayName: "incidentFlight",
-      pluralDisplayName: "incidentFlight",
+      apiName: "airport",
+      displayName: "airport",
+      pluralDisplayName: "airport",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCrewAssignedFlight = defineLink({
-  apiName: "crewAssignedFlight",
+export const linkCrewAssignedToFlight = defineLink({
+  apiName: "crewAssignedToFlight",
   one: {
     object: objFlightCrew,
     metadata: {
-      apiName: "assignedFlights",
-      displayName: "assignedFlights",
-      pluralDisplayName: "assignedFlights",
+      apiName: "crewMembers",
+      displayName: "crewMembers",
+      pluralDisplayName: "crewMembers",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objFlight,
     metadata: {
-      apiName: "crewAssignment",
-      displayName: "crewAssignment",
-      pluralDisplayName: "crewAssignment",
+      apiName: "flight",
+      displayName: "flight",
+      pluralDisplayName: "flight",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkMaintenanceOnAircraft = defineLink({
+  apiName: "maintenanceOnAircraft",
+  one: {
+    object: objMaintenanceRecord,
+    metadata: {
+      apiName: "maintenanceRecords",
+      displayName: "maintenanceRecords",
+      pluralDisplayName: "maintenanceRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAircraft,
+    metadata: {
+      apiName: "aircraftRef4",
+      displayName: "aircraftRef4",
+      pluralDisplayName: "aircraftRef4",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkIncidentOnFlight = defineLink({
+  apiName: "incidentOnFlight",
+  one: {
+    object: objSafetyIncident,
+    metadata: {
+      apiName: "incidents",
+      displayName: "incidents",
+      pluralDisplayName: "incidents",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFlight,
+    metadata: {
+      apiName: "flightRef5",
+      displayName: "flightRef5",
+      pluralDisplayName: "flightRef5",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "openAirplaneOpsToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "openAirplaneOpsGovernedRecords",
+      displayName: "openAirplaneOpsGovernedRecords",
+      pluralDisplayName: "openAirplaneOpsGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAircraft,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "openAirplaneOpsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "openAirplaneOpsDomainItems",
+      displayName: "openAirplaneOpsDomainItems",
+      pluralDisplayName: "openAirplaneOpsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAircraft,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionScheduleFlight = defineCreateObjectAction({
   objectType: objFlight,
   apiName: "schedule-flight",
   displayName: "Schedule Flight",
-  description: "Creates or updates a flight operation with departure and arrival airport assignments, matching the BPMN schedule-flight process.",
+  description: "Creates a new flight record with departure and arrival airport assignments and crew allocation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     flightNumber: reqStr(),
-    departureTime: reqTs(),
-    arrivalTime: reqTs(),
+    scheduledDeparture: reqTs(),
+    scheduledArrival: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -364,7 +475,7 @@ export const actionReportIncident = defineCreateObjectAction({
   objectType: objSafetyIncident,
   apiName: "report-incident",
   displayName: "Report Incident",
-  description: "Files a new safety incident report linked to a flight, applying the DMN incident-severity decision table.",
+  description: "Logs a new safety incident against a flight with severity classification per DMN rules.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -402,13 +513,13 @@ export const actionLogMaintenance = defineCreateObjectAction({
   objectType: objMaintenanceRecord,
   apiName: "log-maintenance",
   displayName: "Log Maintenance",
-  description: "Records a maintenance event against an aircraft and updates the aircraft airworthiness status.",
+  description: "Records a maintenance event against an aircraft with work order details and cost.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     workOrderNumber: reqStr(),
     maintenanceType: reqStr(),
-    costUsd: reqDbl(),
+    description: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -421,13 +532,13 @@ export const actionAssignCrew = defineCreateObjectAction({
   objectType: objFlightCrew,
   apiName: "assign-crew",
   displayName: "Assign Crew",
-  description: "Assigns a crew member to a flight operation with role and compliance validation.",
+  description: "Assigns a crew member to a flight operation with role and qualification verification.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    crewRole: reqStr(),
+    crewName: reqStr(),
+    role: reqStr(),
     licenseNumber: reqStr(),
-    hoursFlownThisMonth: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
