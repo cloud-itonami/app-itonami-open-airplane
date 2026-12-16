@@ -11,20 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace scheduleFlight {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    arrivalTime: {
-      displayName: 'ArrivalTime';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    departureTime: {
-      displayName: 'DepartureTime';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -65,11 +59,35 @@ export namespace scheduleFlight {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     passengerCount: {
       displayName: 'PassengerCount';
       multiplicity: false;
       nullable: true;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scheduledArrival: {
+      displayName: 'ScheduledArrival';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    scheduledDeparture: {
+      displayName: 'ScheduledDeparture';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     status: {
       displayName: 'Status';
@@ -92,14 +110,12 @@ export namespace scheduleFlight {
   };
 
   /**
-   * Creates or updates a flight operation with departure and arrival airport assignments, matching the BPMN schedule-flight process.
+   * Creates a new flight record with departure and arrival airport assignments and crew allocation.
    */
   export interface Params {
-    readonly arrivalTime: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly departureTime: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -113,7 +129,15 @@ export namespace scheduleFlight {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly passengerCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly scheduledArrival: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly scheduledDeparture: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly status?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -125,7 +149,7 @@ export namespace scheduleFlight {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates or updates a flight operation with departure and arrival airport assignments, matching the BPMN schedule-flight process.
+     * Creates a new flight record with departure and arrival airport assignments and crew allocation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: scheduleFlight.Params,
@@ -140,22 +164,25 @@ export namespace scheduleFlight {
 }
 
 /**
- * Creates or updates a flight operation with departure and arrival airport assignments, matching the BPMN schedule-flight process.
+ * Creates a new flight record with departure and arrival airport assignments and crew allocation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} arrivalTime
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} departureTime
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} flightNumber
  * @param {ActionParam.PrimitiveType<"double">} [fuelLoadKg]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} [passengerCount]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} scheduledArrival
+ * @param {ActionParam.PrimitiveType<"timestamp">} scheduledDeparture
  * @param {ActionParam.PrimitiveType<"string">} [status]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace scheduleFlight {
 export interface scheduleFlight extends ActionDefinition<scheduleFlight.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'scheduleFlight';
-    description: 'Creates or updates a flight operation with departure and arrival airport assignments, matching the BPMN schedule-flight process.';
+    description: 'Creates a new flight record with departure and arrival airport assignments and crew allocation.';
     displayName: 'Schedule Flight';
     modifiedEntities: {
       Flight: {

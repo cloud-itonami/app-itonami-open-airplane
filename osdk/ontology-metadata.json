@@ -2,7 +2,7 @@
   "actionTypes": {
     "assign-crew": {
       "apiName": "assign-crew",
-      "description": "Assigns a crew member to a flight operation with role and compliance validation.",
+      "description": "Assigns a crew member to a flight operation with role and qualification verification.",
       "displayName": "Assign Crew",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "activeDuty": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ActiveDuty",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -20,12 +38,12 @@
           "required": true,
           "typeClasses": []
         },
-        "crewRole": {
+        "crewName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CrewRole",
+          "displayName": "CrewName",
           "required": true,
           "typeClasses": []
         },
@@ -109,15 +127,6 @@
             }
           }
         },
-        "hoursFlownThisMonth": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "HoursFlownThisMonth",
-          "required": true,
-          "typeClasses": []
-        },
         "licenseNumber": {
           "dataType": {
             "type": "string"
@@ -127,13 +136,40 @@
           "required": true,
           "typeClasses": []
         },
-        "restPeriodCompliant": {
+        "medicalExpiry": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "RestPeriodCompliant",
+          "displayName": "MedicalExpiry",
           "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "role": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Role",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +196,7 @@
     },
     "log-maintenance": {
       "apiName": "log-maintenance",
-      "description": "Records a maintenance event against an aircraft and updates the aircraft airworthiness status.",
+      "description": "Records a maintenance event against an aircraft with work order details and cost.",
       "displayName": "Log Maintenance",
       "operations": [
         {
@@ -169,6 +205,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "closed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Closed",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -184,7 +238,7 @@
           },
           "description": "",
           "displayName": "CostUsd",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -193,6 +247,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "description": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Description",
           "required": true,
           "typeClasses": []
         },
@@ -285,12 +348,21 @@
           "required": true,
           "typeClasses": []
         },
-        "technicianId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TechnicianId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -327,7 +399,7 @@
     },
     "report-incident": {
       "apiName": "report-incident",
-      "description": "Files a new safety incident report linked to a flight, applying the DMN incident-severity decision table.",
+      "description": "Logs a new safety incident against a flight with severity classification per DMN rules.",
       "displayName": "Report Incident",
       "operations": [
         {
@@ -336,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -443,12 +524,12 @@
           "required": true,
           "typeClasses": []
         },
-        "isResolved": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsResolved",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -459,6 +540,33 @@
           "description": "",
           "displayName": "ReportedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Resolved",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ResolvedAt",
+          "required": false,
           "typeClasses": []
         },
         "severity": {
@@ -503,6 +611,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -610,12 +727,12 @@
           "required": true,
           "typeClasses": []
         },
-        "isResolved": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsResolved",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -626,6 +743,33 @@
           "description": "",
           "displayName": "ReportedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Resolved",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ResolvedAt",
+          "required": false,
           "typeClasses": []
         },
         "severity": {
@@ -661,7 +805,7 @@
     },
     "schedule-flight": {
       "apiName": "schedule-flight",
-      "description": "Creates or updates a flight operation with departure and arrival airport assignments, matching the BPMN schedule-flight process.",
+      "description": "Creates a new flight record with departure and arrival airport assignments and crew allocation.",
       "displayName": "Schedule Flight",
       "operations": [
         {
@@ -670,13 +814,13 @@
         }
       ],
       "parameters": {
-        "arrivalTime": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ArrivalTime",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -685,15 +829,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "departureTime": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DepartureTime",
           "required": true,
           "typeClasses": []
         },
@@ -795,6 +930,15 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "passengerCount": {
           "dataType": {
             "type": "integer"
@@ -802,6 +946,33 @@
           "description": "",
           "displayName": "PassengerCount",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scheduledArrival": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ScheduledArrival",
+          "required": true,
+          "typeClasses": []
+        },
+        "scheduledDeparture": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ScheduledDeparture",
+          "required": true,
           "typeClasses": []
         },
         "status": {
@@ -838,117 +1009,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-open-airplane under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "Aircraft": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,12 +1120,39 @@
       },
       "linkTypes": [
         {
-          "apiName": "operatedAircraft",
+          "apiName": "aircraft",
           "cardinality": "ONE",
-          "displayName": "operatedAircraft",
+          "displayName": "aircraft",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Flight.flight-assigned-aircraft.Aircraft",
+          "linkTypeRid": "ri.Flight.flight-operated-by-aircraft.Aircraft",
           "objectTypeApiName": "Flight",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "aircraftRef4",
+          "cardinality": "ONE",
+          "displayName": "aircraftRef4",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MaintenanceRecord.maintenance-on-aircraft.Aircraft",
+          "objectTypeApiName": "MaintenanceRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.open-airplane-ops-to-repository-anchor.Aircraft",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.open-airplane-ops-to-canonical-parent.Aircraft",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -970,7 +1160,7 @@
         "aliases": [],
         "apiName": "Aircraft",
         "datasources": [],
-        "description": "An individual aircraft registered in the fleet with maintenance and operational tracking.",
+        "description": "An individual aircraft registered in the fleet, tracking airworthiness status and operational readiness.",
         "displayName": "Aircraft",
         "icon": {
           "color": "#2D72D2",
@@ -980,6 +1170,42 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "aircraftType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AircraftType",
+            "rid": "ri.Aircraft.aircraftType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "airworthinessStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AirworthinessStatus",
+            "rid": "ri.Aircraft.airworthinessStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Aircraft.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1040,60 +1266,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAirworthy": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsAirworthy",
-            "rid": "ri.Aircraft.isAirworthy",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastMaintenanceDate": {
+          "lastInspectionDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastMaintenanceDate",
-            "rid": "ri.Aircraft.lastMaintenanceDate",
+            "displayName": "LastInspectionDate",
+            "rid": "ri.Aircraft.lastInspectionDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manufacturer": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Manufacturer",
-            "rid": "ri.Aircraft.manufacturer",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Aircraft.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "model": {
+          "operational": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "Model",
-            "rid": "ri.Aircraft.model",
+            "displayName": "Operational",
+            "rid": "ri.Aircraft.operational",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registration": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Registration",
-            "rid": "ri.Aircraft.registration",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Aircraft.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tailNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TailNumber",
+            "rid": "ri.Aircraft.tailNumber",
             "status": {
               "type": "active"
             },
@@ -1146,7 +1372,7 @@
     "Airport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1155,20 +1381,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "departureAirport",
+          "apiName": "airport",
           "cardinality": "ONE",
-          "displayName": "departureAirport",
+          "displayName": "airport",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Flight.flight-departure-airport.Airport",
-          "objectTypeApiName": "Flight",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "arrivalAirport",
-          "cardinality": "ONE",
-          "displayName": "arrivalAirport",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Flight.flight-arrival-airport.Airport",
+          "linkTypeRid": "ri.Flight.flight-departs-from-airport.Airport",
           "objectTypeApiName": "Flight",
           "status": "ACTIVE"
         }
@@ -1177,7 +1394,7 @@
         "aliases": [],
         "apiName": "Airport",
         "datasources": [],
-        "description": "A physical airport facility with operational metadata used in flight scheduling and incident reporting.",
+        "description": "An airport facility with runway, terminal, and operational capability metadata.",
         "displayName": "Airport",
         "icon": {
           "color": "#2D72D2",
@@ -1187,6 +1404,42 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "active": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Active",
+            "rid": "ri.Airport.active",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "airportName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AirportName",
+            "rid": "ri.Airport.airportName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Airport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1211,12 +1464,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "elevationMeters": {
+          "elevationFeet": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "ElevationMeters",
-            "rid": "ri.Airport.elevationMeters",
+            "displayName": "ElevationFeet",
+            "rid": "ri.Airport.elevationFeet",
             "status": {
               "type": "active"
             },
@@ -1271,36 +1524,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastInspectionDate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastInspectionDate",
-            "rid": "ri.Airport.lastInspectionDate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Airport.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "name": {
+          "operationalHours": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Name",
-            "rid": "ri.Airport.name",
+            "displayName": "OperationalHours",
+            "rid": "ri.Airport.operationalHours",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operationalStatus": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OperationalStatus",
-            "rid": "ri.Airport.operationalStatus",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Airport.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1353,7 +1606,7 @@
     "Flight": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1362,45 +1615,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "departingFlights",
+          "apiName": "flights",
           "cardinality": "MANY",
-          "displayName": "departingFlights",
-          "linkTypeRid": "ri.Flight.flight-departure-airport.Airport",
-          "objectTypeApiName": "Airport",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "arrivingFlights",
-          "cardinality": "MANY",
-          "displayName": "arrivingFlights",
-          "linkTypeRid": "ri.Flight.flight-arrival-airport.Airport",
-          "objectTypeApiName": "Airport",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "assignedFlights",
-          "cardinality": "MANY",
-          "displayName": "assignedFlights",
-          "linkTypeRid": "ri.Flight.flight-assigned-aircraft.Aircraft",
+          "displayName": "flights",
+          "linkTypeRid": "ri.Flight.flight-operated-by-aircraft.Aircraft",
           "objectTypeApiName": "Aircraft",
           "status": "ACTIVE"
         },
         {
-          "apiName": "incidentFlight",
-          "cardinality": "ONE",
-          "displayName": "incidentFlight",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SafetyIncident.incident-related-flight.Flight",
-          "objectTypeApiName": "SafetyIncident",
+          "apiName": "flightsViaFlightDepartsFromAirport",
+          "cardinality": "MANY",
+          "displayName": "flightsViaFlightDepartsFromAirport",
+          "linkTypeRid": "ri.Flight.flight-departs-from-airport.Airport",
+          "objectTypeApiName": "Airport",
           "status": "ACTIVE"
         },
         {
-          "apiName": "crewAssignment",
+          "apiName": "flight",
           "cardinality": "ONE",
-          "displayName": "crewAssignment",
+          "displayName": "flight",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FlightCrew.crew-assigned-flight.Flight",
+          "linkTypeRid": "ri.FlightCrew.crew-assigned-to-flight.Flight",
           "objectTypeApiName": "FlightCrew",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "flightRef5",
+          "cardinality": "ONE",
+          "displayName": "flightRef5",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SafetyIncident.incident-on-flight.Flight",
+          "objectTypeApiName": "SafetyIncident",
           "status": "ACTIVE"
         }
       ],
@@ -1408,7 +1653,7 @@
         "aliases": [],
         "apiName": "Flight",
         "datasources": [],
-        "description": "A scheduled or executed flight operation connecting an aircraft between airports.",
+        "description": "A scheduled or in-progress flight operation connecting origin and destination airports.",
         "displayName": "Flight",
         "icon": {
           "color": "#2D72D2",
@@ -1418,12 +1663,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "arrivalTime": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ArrivalTime",
-            "rid": "ri.Flight.arrivalTime",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Flight.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1436,18 +1681,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.Flight.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "departureTime": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DepartureTime",
-            "rid": "ri.Flight.departureTime",
             "status": {
               "type": "active"
             },
@@ -1526,12 +1759,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Flight.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "passengerCount": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "PassengerCount",
             "rid": "ri.Flight.passengerCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Flight.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scheduledArrival": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ScheduledArrival",
+            "rid": "ri.Flight.scheduledArrival",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scheduledDeparture": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ScheduledDeparture",
+            "rid": "ri.Flight.scheduledDeparture",
             "status": {
               "type": "active"
             },
@@ -1584,7 +1865,7 @@
     "FlightCrew": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1593,10 +1874,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "assignedFlights",
+          "apiName": "crewMembers",
           "cardinality": "MANY",
-          "displayName": "assignedFlights",
-          "linkTypeRid": "ri.FlightCrew.crew-assigned-flight.Flight",
+          "displayName": "crewMembers",
+          "linkTypeRid": "ri.FlightCrew.crew-assigned-to-flight.Flight",
           "objectTypeApiName": "Flight",
           "status": "ACTIVE"
         }
@@ -1605,7 +1886,7 @@
         "aliases": [],
         "apiName": "FlightCrew",
         "datasources": [],
-        "description": "A crew assignment linking personnel to a specific flight operation.",
+        "description": "A crew member assigned to a flight operation with role and qualification tracking.",
         "displayName": "Flight Crew",
         "icon": {
           "color": "#2D72D2",
@@ -1615,6 +1896,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activeDuty": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ActiveDuty",
+            "rid": "ri.FlightCrew.activeDuty",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FlightCrew.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1627,12 +1932,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "crewRole": {
+          "crewName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CrewRole",
-            "rid": "ri.FlightCrew.crewRole",
+            "displayName": "CrewName",
+            "rid": "ri.FlightCrew.crewName",
             "status": {
               "type": "active"
             },
@@ -1687,18 +1992,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hoursFlownThisMonth": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "HoursFlownThisMonth",
-            "rid": "ri.FlightCrew.hoursFlownThisMonth",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "licenseNumber": {
             "dataType": {
               "type": "string"
@@ -1711,12 +2004,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "restPeriodCompliant": {
+          "medicalExpiry": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "RestPeriodCompliant",
-            "rid": "ri.FlightCrew.restPeriodCompliant",
+            "displayName": "MedicalExpiry",
+            "rid": "ri.FlightCrew.medicalExpiry",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FlightCrew.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FlightCrew.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "role": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Role",
+            "rid": "ri.FlightCrew.role",
             "status": {
               "type": "active"
             },
@@ -1757,19 +2086,28 @@
     "MaintenanceRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [],
+      "linkTypes": [
+        {
+          "apiName": "maintenanceRecords",
+          "cardinality": "MANY",
+          "displayName": "maintenanceRecords",
+          "linkTypeRid": "ri.MaintenanceRecord.maintenance-on-aircraft.Aircraft",
+          "objectTypeApiName": "Aircraft",
+          "status": "ACTIVE"
+        }
+      ],
       "objectType": {
         "aliases": [],
         "apiName": "MaintenanceRecord",
         "datasources": [],
-        "description": "A maintenance event logged against an aircraft for tracking airworthiness compliance.",
+        "description": "A maintenance event logged against an aircraft, tracking work type, cost, and completion.",
         "displayName": "Maintenance Record",
         "icon": {
           "color": "#2D72D2",
@@ -1779,6 +2117,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MaintenanceRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "closed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Closed",
+            "rid": "ri.MaintenanceRecord.closed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1809,6 +2171,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.MaintenanceRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "description": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Description",
+            "rid": "ri.MaintenanceRecord.description",
             "status": {
               "type": "active"
             },
@@ -1875,12 +2249,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "technicianId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TechnicianId",
-            "rid": "ri.MaintenanceRecord.technicianId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MaintenanceRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MaintenanceRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1933,7 +2319,7 @@
     "SafetyIncident": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1942,10 +2328,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "relatedIncidents",
+          "apiName": "incidents",
           "cardinality": "MANY",
-          "displayName": "relatedIncidents",
-          "linkTypeRid": "ri.SafetyIncident.incident-related-flight.Flight",
+          "displayName": "incidents",
+          "linkTypeRid": "ri.SafetyIncident.incident-on-flight.Flight",
           "objectTypeApiName": "Flight",
           "status": "ACTIVE"
         }
@@ -1954,7 +2340,7 @@
         "aliases": [],
         "apiName": "SafetyIncident",
         "datasources": [],
-        "description": "A recorded safety event associated with a flight or airport operation requiring investigation.",
+        "description": "A reported safety event with severity classification and resolution tracking.",
         "displayName": "Safety Incident",
         "icon": {
           "color": "#2D72D2",
@@ -1964,6 +2350,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SafetyIncident.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2048,12 +2446,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isResolved": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsResolved",
-            "rid": "ri.SafetyIncident.isResolved",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SafetyIncident.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2066,6 +2464,42 @@
             },
             "displayName": "ReportedAt",
             "rid": "ri.SafetyIncident.reportedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SafetyIncident.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Resolved",
+            "rid": "ri.SafetyIncident.resolved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolvedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ResolvedAt",
+            "rid": "ri.SafetyIncident.resolvedAt",
             "status": {
               "type": "active"
             },
@@ -2114,54 +2548,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "openAirplaneOpsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "openAirplaneOpsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.open-airplane-ops-to-repository-anchor.Aircraft",
+          "objectTypeApiName": "Aircraft",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "openAirplaneOpsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "openAirplaneOpsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.open-airplane-ops-to-canonical-parent.Aircraft",
+          "objectTypeApiName": "Aircraft",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOpenAirplane",
-    "description": "Ontology for airport, aircraft, flight, and safety incident operations managed through the open-airplane appview edge worker.",
-    "displayName": "Open Airplane Aviation Operations",
+    "description": "Ontology for airport, aircraft, flight, crew, maintenance, and safety incident operations in the open-airplane appview domain.",
+    "displayName": "Open Airplane Flight Operations",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-open-airplane-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

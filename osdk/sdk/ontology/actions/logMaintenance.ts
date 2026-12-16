@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace logMaintenance {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    closed: {
+      displayName: 'Closed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
@@ -20,7 +32,7 @@ export namespace logMaintenance {
     costUsd: {
       displayName: 'CostUsd';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
     };
     createdAt: {
@@ -28,6 +40,12 @@ export namespace logMaintenance {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    description: {
+      displayName: 'Description';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,8 +77,14 @@ export namespace logMaintenance {
       nullable: false;
       type: 'string';
     };
-    technicianId: {
-      displayName: 'TechnicianId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,14 +110,20 @@ export namespace logMaintenance {
   };
 
   /**
-   * Records a maintenance event against an aircraft and updates the aircraft airworthiness status.
+   * Records a maintenance event against an aircraft with work order details and cost.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly closed?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly costUsd: ActionParam.PrimitiveType<'double'>;
+    readonly costUsd?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly description: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,7 +135,9 @@ export namespace logMaintenance {
 
     readonly maintenanceType: ActionParam.PrimitiveType<'string'>;
 
-    readonly technicianId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace logMaintenance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a maintenance event against an aircraft and updates the aircraft airworthiness status.
+     * Records a maintenance event against an aircraft with work order details and cost.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: logMaintenance.Params,
@@ -132,21 +164,25 @@ export namespace logMaintenance {
 }
 
 /**
- * Records a maintenance event against an aircraft and updates the aircraft airworthiness status.
+ * Records a maintenance event against an aircraft with work order details and cost.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [closed]
  * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
- * @param {ActionParam.PrimitiveType<"double">} costUsd
+ * @param {ActionParam.PrimitiveType<"double">} [costUsd]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} description
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} maintenanceType
- * @param {ActionParam.PrimitiveType<"string">} [technicianId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} workOrderNumber
@@ -154,7 +190,7 @@ export namespace logMaintenance {
 export interface logMaintenance extends ActionDefinition<logMaintenance.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'logMaintenance';
-    description: 'Records a maintenance event against an aircraft and updates the aircraft airworthiness status.';
+    description: 'Records a maintenance event against an aircraft with work order details and cost.';
     displayName: 'Log Maintenance';
     modifiedEntities: {
       MaintenanceRecord: {

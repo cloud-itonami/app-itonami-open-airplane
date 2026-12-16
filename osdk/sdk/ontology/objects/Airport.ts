@@ -17,26 +17,46 @@ import type {
 
 export namespace Airport {
   export type PropertyKeys =
+    | 'active'
+    | 'airportName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'elevationMeters'
+    | 'elevationFeet'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'icaoCode'
-    | 'lastInspectionDate'
-    | 'name'
-    | 'operationalStatus'
+    | 'ontologyVerificationState'
+    | 'operationalHours'
+    | 'repositoryAnchorId'
     | 'runwayCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly arrivalAirport: $SingleLinkAccessor<Flight>;
-    readonly departureAirport: $SingleLinkAccessor<Flight>;
+    readonly airport: $SingleLinkAccessor<Flight>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'Active'
+     */
+    readonly active: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AirportName'
+     */
+    readonly airportName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,9 +72,9 @@ export namespace Airport {
     /**
      *   property status: active
      *
-     *   display name: 'ElevationMeters'
+     *   display name: 'ElevationFeet'
      */
-    readonly elevationMeters: $PropType['double'] | undefined;
+    readonly elevationFeet: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +102,21 @@ export namespace Airport {
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastInspectionDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Name'
+     *   display name: 'OperationalHours'
      */
-    readonly name: $PropType['string'] | undefined;
+    readonly operationalHours: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationalStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operationalStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -145,7 +165,7 @@ export interface Airport extends $ObjectTypeDefinition {
     strictProps: Airport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Airport';
-    description: 'A physical airport facility with operational metadata used in flight scheduling and incident reporting.';
+    description: 'An airport facility with runway, terminal, and operational capability metadata.';
     displayName: 'Airport';
     icon: {
       type: 'blueprint';
@@ -154,19 +174,36 @@ export interface Airport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      arrivalAirport: $ObjectMetadata.Link<Flight, false>;
-      departureAirport: $ObjectMetadata.Link<Flight, false>;
+      airport: $ObjectMetadata.Link<Flight, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'Active'
+       */
+      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AirportName'
+       */
+      airportName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,9 +219,9 @@ export interface Airport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ElevationMeters'
+       *   display name: 'ElevationFeet'
        */
-      elevationMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      elevationFeet: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,21 +249,21 @@ export interface Airport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastInspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Name'
+       *   display name: 'OperationalHours'
        */
-      name: $PropertyDef<'string', 'nullable', 'single'>;
+      operationalHours: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

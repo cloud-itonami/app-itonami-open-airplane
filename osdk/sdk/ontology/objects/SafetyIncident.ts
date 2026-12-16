@@ -17,6 +17,7 @@ import type {
 
 export namespace SafetyIncident {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'description'
     | 'egressPermitted'
@@ -24,17 +25,26 @@ export namespace SafetyIncident {
     | 'executionMode'
     | 'governanceStatus'
     | 'incidentCode'
-    | 'isResolved'
+    | 'ontologyVerificationState'
     | 'reportedAt'
+    | 'repositoryAnchorId'
+    | 'resolved'
+    | 'resolvedAt'
     | 'severity'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly relatedIncidents: Flight.ObjectSet;
+    readonly incidents: Flight.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +90,33 @@ export namespace SafetyIncident {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ReportedAt'
      */
     readonly reportedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Resolved'
+     */
+    readonly resolved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolvedAt'
+     */
+    readonly resolvedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface SafetyIncident extends $ObjectTypeDefinition {
     strictProps: SafetyIncident.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SafetyIncident';
-    description: 'A recorded safety event associated with a flight or airport operation requiring investigation.';
+    description: 'A reported safety event with severity classification and resolution tracking.';
     displayName: 'Safety Incident';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,24 @@ export interface SafetyIncident extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      relatedIncidents: $ObjectMetadata.Link<Flight, true>;
+      incidents: $ObjectMetadata.Link<Flight, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +237,33 @@ export interface SafetyIncident extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'OntologyVerificationState'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ReportedAt'
        */
       reportedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Resolved'
+       */
+      resolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolvedAt'
+       */
+      resolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace reportIncident {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,16 +59,34 @@ export namespace reportIncident {
       nullable: false;
       type: 'string';
     };
-    isResolved: {
-      displayName: 'IsResolved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     reportedAt: {
       displayName: 'ReportedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resolved: {
+      displayName: 'Resolved';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    resolvedAt: {
+      displayName: 'ResolvedAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     severity: {
@@ -86,9 +110,11 @@ export namespace reportIncident {
   };
 
   /**
-   * Files a new safety incident report linked to a flight, applying the DMN incident-severity decision table.
+   * Logs a new safety incident against a flight with severity classification per DMN rules.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly description?: ActionParam.PrimitiveType<'string'> | null;
@@ -103,9 +129,15 @@ export namespace reportIncident {
 
     readonly incidentCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly reportedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolved?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly resolvedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly severity: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +149,7 @@ export namespace reportIncident {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Files a new safety incident report linked to a flight, applying the DMN incident-severity decision table.
+     * Logs a new safety incident against a flight with severity classification per DMN rules.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: reportIncident.Params,
@@ -132,12 +164,13 @@ export namespace reportIncident {
 }
 
 /**
- * Files a new safety incident report linked to a flight, applying the DMN incident-severity decision table.
+ * Logs a new safety incident against a flight with severity classification per DMN rules.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} [description]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -145,8 +178,11 @@ export namespace reportIncident {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} incidentCode
- * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} reportedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [resolved]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [resolvedAt]
  * @param {ActionParam.PrimitiveType<"string">} severity
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +190,7 @@ export namespace reportIncident {
 export interface reportIncident extends ActionDefinition<reportIncident.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'reportIncident';
-    description: 'Files a new safety incident report linked to a flight, applying the DMN incident-severity decision table.';
+    description: 'Logs a new safety incident against a flight with severity classification per DMN rules.';
     displayName: 'Report Incident';
     modifiedEntities: {
       SafetyIncident: {

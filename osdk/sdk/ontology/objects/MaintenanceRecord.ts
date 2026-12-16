@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { Aircraft } from './Aircraft.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,22 +17,40 @@ import type {
 
 export namespace MaintenanceRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'closed'
     | 'completedAt'
     | 'costUsd'
     | 'createdAt'
+    | 'description'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'maintenanceType'
-    | 'technicianId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'workOrderNumber';
 
-  export type Links = {};
+  export interface Links {
+    readonly maintenanceRecords: Aircraft.ObjectSet;
+  }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Closed'
+     */
+    readonly closed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -50,6 +69,12 @@ export namespace MaintenanceRecord {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Description'
+     */
+    readonly description: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,9 +108,15 @@ export namespace MaintenanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'TechnicianId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly technicianId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +165,7 @@ export interface MaintenanceRecord extends $ObjectTypeDefinition {
     strictProps: MaintenanceRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MaintenanceRecord';
-    description: 'A maintenance event logged against an aircraft for tracking airworthiness compliance.';
+    description: 'A maintenance event logged against an aircraft, tracking work type, cost, and completion.';
     displayName: 'Maintenance Record';
     icon: {
       type: 'blueprint';
@@ -143,16 +174,30 @@ export interface MaintenanceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {};
+    links: {
+      maintenanceRecords: $ObjectMetadata.Link<Aircraft, true>;
+    };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Closed'
+       */
+      closed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -171,6 +216,12 @@ export interface MaintenanceRecord extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Description'
+       */
+      description: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +255,15 @@ export interface MaintenanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TechnicianId'
+       *   display name: 'OntologyVerificationState'
        */
-      technicianId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
